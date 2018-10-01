@@ -1,5 +1,3 @@
-Given that this routing-vip project is meant for sofisticated configurations I tought it would be interesting to also consider different ways of deploying this solution.
-
 Please note that these options can be used in a mix and max way, they are not exclusive and should be used at your deployment's convience.
 
 Option A - One BIG-IP Controller per namespace, each Controller sitting in the same namespace he is watching objects for.
