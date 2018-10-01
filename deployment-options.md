@@ -1,12 +1,12 @@
 Please note that these options can be used in a mix and max way, they are not exclusive and should be used at your deployment's convience.
 
-Option A - One BIG-IP Controller per namespace, each Controller sitting in the same namespace he is watching objects for.
+# Option A - One BIG-IP Controller per namespace, each Controller sitting in the same namespace he is watching objects for.
 
 I find this is the most desirable consideration because there is the highest level of isolation. Containers are isolated in namespaces and in BIG-IP each namespaces corresponds to its own partition which provides additional isolation. Even If the number of namespaces is high BIG-IP Controller is a very lightweight process resource usage will be low anyway. On the other hand, If the VIPs in the BIG-IP use public addresses and the number of namespaces is high this might not be a suitable option.
 
 ![Deployment option A](https://raw.githubusercontent.com/wiki/f5devcentral/f5-bd-routing-vip/images/diagram_configuration_a.png)
 
-Option B - One BIG-IP Controller for all namespaces or a set of namespaces
+# Option B - One BIG-IP Controller for all namespaces or a set of namespaces
 
 In this case several namespaces will share the same routing-vip and partition. Although this doesn't provide the additional isolation of independent BIG-IP controllers and separate partitions for each namespace this option optimizes the number of IP addreses required by the VIPs.
 
@@ -16,7 +16,7 @@ A variation of this method would be to setup a BIG-IP controller for a set of na
 
 In both cases the BIG-IP Controller will need rights to watch configuration channel of the namespaces it is configured to track.
 
-Option C - One BIG-IP Controller per namespace, each namespace with it's own VIP but sharing the IP address
+# Option C - One BIG-IP Controller per namespace, each namespace with it's own VIP but sharing the IP address
 
 In this case we are talking about the following scenario:
 
