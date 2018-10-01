@@ -29,7 +29,7 @@ See the next sections of the file in order as they appear in the yaml file
 
    This deploys the ConfigMap of the routing-vip and has an include_tasks of routes.yml 
 
-# routes.yml - setup or cleanup of all the L7 routes to be attached to the routing-vip
+# `routes.yml` - setup or cleanup of all the L7 routes to be attached to the routing-vip
 
   It contains a single task that applies in a loop the ConfigMaps for each L7 route. The ConfigMap names are taken from a list defined in a variables file. See next for more details in this variables file.
 
@@ -43,7 +43,7 @@ The routes.yml task inherits the variables "namespace" and "routes" (a list of a
   with_dict: "{{ route_tmpl_files }}"
 ```
 
-# Variables file - main.yml and routes.yml depend on externally defined variables
+# Variables file - `main.yml` and `routes.yml` depend on externally defined variables
 
 A sample routing-vip.vars variables file can be found in the ansible folder.
 
