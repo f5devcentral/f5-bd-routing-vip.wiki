@@ -6,11 +6,12 @@ This routing-vip solution uses a BIG-IP specific ConfigMap for the routing-vip a
 
 In our use case the L7 route is implemented by an iApp named f5bd.route and is located in the configmaps directory. This iApp attaches an LTM policy rule to the LTM policy previously created by the routing-vip iApp. Actually, the main parameter of f5bd.route is used to specify the path to the existing LTM policy:
 
+```
           "iappVariables": {
             "var__policy_path": "/demo/demo1-routing-policy",
-
+```
 Next is shown all the parameters of the provided f5bd.route iApp. A description is added to the different parameters:
-
+```
           "iappVariables": {
 
             "var__policy_path": "/demo/demo1-routing-policy",
@@ -46,23 +47,21 @@ Next is shown all the parameters of the provided f5bd.route iApp. A description 
             "pool__tcp_queue_length": "50",
             "pool__tcp_queue_timeout": "500"
           }
+```
 
 There are three route ConfigMaps examples in the configmaps directory:
 
+```
 	route-host1.bd.f5.com.yaml
 	route-host1.bd.f5.com-shop.yaml
 	route-host2.bd.f5.com.yaml
+```
 
-For convinience I have used a name convention for the file names in the form of route-<fqdn>+<path> where the leading "/" is not used and "/" is replaced with "-". The ConfigMap name also matches this convention.
+For convenience I have used a name convention for the file names in the form of route-<fqdn>+<path> where the leading "/" is not used and "/" is replaced with "-". The ConfigMap name also matches this convention.
 
 It is worth to mention that although in this repository only the f5bd.route iApp is provided for creating L7 routes actually each L7 route could use it's own different iApp template. This brings the possibility of having higher flexibility of providing different functionalities for each route. Regardless of which iApp is used to implement a L7 route at the end of the day each route will have it's own LTM policy rule attached to the routing-vip. The ownership of these rules is handled automatically by the iApps framework with the app-service tag. Next is an LTM policy example for the host1.bd.f5.com/ route:
 
-
-
-
-
-
-
+```
 ### tmsh config
 
 ltm policy demo1-routing-policy {
@@ -82,6 +81,7 @@ ltm policy demo1-routing-policy {
               [...]
             }
         }
+```
 
 Where the LTM policy and it's default rule are owned by the demo_routing-vip app-service and the rule for the host1.bd.f5.com/ route is owned by the demo_host1.bd.f5.com app-service.
 
@@ -92,6 +92,7 @@ The f5bd.route iApp is not generated with tmsh2iapp (tmsh2iapp doesn't support a
 
 For completness, next it is shown checking the statistics of the LTM policy rules which is done normally like with any other LTM policy:
 
+```
 (Active)(/demo)(tmos)# show ltm policy
 
 ---------------------------------
@@ -114,6 +115,7 @@ Status
   | host1.bd.f5.com_shop  1 [forward select]        3          3
   | host2.bd.f5.com_          0 [asm enable]        2          2
   | host2.bd.f5.com_      1 [forward select]        2          2
+```
 
 Notice that the name of the LTM policy rule uses "_" to replace the "/" symbol.
 
