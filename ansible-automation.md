@@ -45,6 +45,7 @@ The routes.yml task inherits the variables "namespace" and "routes" (a list of a
 
 # Variables file - main.yml and routes.yml depend on externally defined variables
 
+A sample routing-vip.vars variables file can be found in the ansible folder.
 
 ```
 # a list of namespaces of the applications
@@ -68,7 +69,7 @@ route_tmpl_files:
   demo1: { host1.bd.f5.com_.yaml, host1.bd.f5.com_shop.yaml, host2.bd.f5.com_.yaml }
 ```
 
-A sample routing-vip.vars variables file can be found in the ansible folder.
+# Last but not least
 
 This is a sample automation. Feel free to modify it to handle more elaborated use cases.
 
