@@ -8,25 +8,28 @@ The provided L7 routing-vip is implemented by an iApp named f5bd.routing-vip and
 
 The provided L7 routing-vip iApp has the following parameters in the ConfigMap (see configmaps/routing-vip.demo1.yaml):
 
+```
           "iappVariables": {
             "var__prefix": "demo1", 
             "var__custom_clientssl_profile": "/Common/custom-client-ssl",
             "var__vs_address": "209.194.169.145",
           }
 
+```
 Where these variables are:
 
-* var__prefix: it's just a convinience to create all iApp generated configuration with this prefix in their names. 
-* var__custom_clientssl_profile: a clientssl profile that needs to be previously created in the /Common partition
-* var__vs_address: the IP address of the VIP server
+* `var__prefix`: it's just a convinience to create all iApp generated configuration with this prefix in their names. 
+* `var__custom_clientssl_profile`: a clientssl profile that needs to be previously created in the /Common partition
+* `var__vs_address`: the IP address of the VIP server
 
 As mentioned above, the routing-vip iApp is instantiated with a BIG-IP ConfigMap. See the example routing-vip/routing-vip.demo1.yaml which deploys the routing-vip in the namespace "demo". From the ConfigMap is worth mentioning the following section:
 
+```
         "backend": {
           "serviceName": "default-backend",
           "servicePort": 8080
         },
-
+```
 
 where a dummy backend is used. The serviceName is just a backend used to trigger the BIG-IP Controller deploy the iApp but the containers of this service are actually not used by the routing-vip: by default_rule of the the LTM (see below) does reset the connection rather than sending it to a default pool. This can be adapted to your needs.
 
@@ -34,6 +37,7 @@ I chose to create the routing-vip iApp with tmsh2iapp. If you need a different c
 
 See next the LTM policy used in the provided routing-vip with a default rule not selecting any pool:
 
+```
 ltm policy demo1-routing-policy {
     controls { forwarding asm }
     requires { http }
@@ -58,6 +62,6 @@ ltm policy demo1-routing-policy {
     status legacy
     strategy /Common/best-match
 }
-
+```
 One easy modification to this policy could be to select a default pool (the backend specified in the ConfigMap) to service a vanity page when there is no matching L7 route.
 
